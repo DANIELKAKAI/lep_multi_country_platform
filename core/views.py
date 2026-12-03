@@ -8,9 +8,9 @@ def dashboard(request):
     # Placeholder values only. Replace these with data from your own models.
     context = {
         "countries": [
-            {"name": "Kenya", "beneficiaries": 120},
-            {"name": "Rwanda", "beneficiaries": 85},
-            {"name": "Uganda", "beneficiaries": 95},
+            {"name": "Westeros", "beneficiaries": 120},
+            {"name": "Essos", "beneficiaries": 85},
+            {"name": "Ulthos", "beneficiaries": 95},
         ]
     }
     return render(request, "core/dashboard.html", context)

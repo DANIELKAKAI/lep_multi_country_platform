@@ -1,6 +1,6 @@
-# VE Multi-Country Platform - Starter Project
+# LEP Multi-Country Platform - Starter Project
 
-This is a deliberately small Django + Bootstrap starter application for the Senior Full-Stack Engineer assessment.
+This is a small Django + Bootstrap starter application for the Full-Stack Engineer assessment.
 
 The UI is intentionally minimal. **Visual design is not a major assessment criterion.** Spend your time on architecture, multi-tenancy, database design, API design, security, tests, Git workflow, and technical documentation.
 
@@ -58,15 +58,15 @@ You may restructure or replace parts of the starter if you can explain why. Do n
 
 ## 5. Business context
 
-Village Enterprise (VE) operates in Kenya, Rwanda, and Uganda. The platform should support country-level operations while allowing a central VE team to view consolidated information.
+Let's End Poverty (LEP) operates in Westeros, Essos, and Ulthos. The platform should support country-level operations while allowing a central LEP team to view consolidated information.
 
 For the assessment, use these illustrative figures only:
 
 | Country | Illustrative beneficiary count |
 |---|---:|
-| Kenya | 120 |
-| Rwanda | 85 |
-| Uganda | 95 |
+| Westeros  | 120 |
+| Essos | 85 |
+| Ulthos | 95 |
 
 These figures are placeholders for the UI, not persisted business data. Your implementation should decide how operational data is represented and retrieved.
 
@@ -81,7 +81,7 @@ Suggested initial operational record fields (you may justify changes):
 
 Suggested user roles to consider:
 
-- VE Administrator: authorized to view information across all countries.
+- LEP Administrator: authorized to view information across all countries.
 - Country Administrator: manages users and records for an assigned country.
 - Country Officer: accesses permitted records for their assigned country.
 
@@ -95,12 +95,12 @@ Implement and document APIs that provide at least the following capabilities. Yo
 |---|---|
 | List countries | Return only countries the authenticated user is allowed to see. |
 | Country details | Return details for a country, subject to authorization. |
-| Central dashboard | Return consolidated operational statistics for authorized VE users. |
+| Central dashboard | Return consolidated operational statistics for authorized LEP users. |
 | Country dashboard | Return statistics for one country, subject to authorization. |
 | List operational records | Support appropriate filtering and pagination. |
 | Create operational record | Validate input and enforce country-level permissions. |
 
-At least two endpoints must be functional. A stronger submission will implement the core capabilities above and include automated tests.
+At least two endpoints must be functional. A stronger submission will implement the core capabilities above and include at least 30% cooverage tests.
 
 ## 7. Required documentation
 
@@ -114,23 +114,23 @@ Add these files (or equivalent documentation):
 
 ## 8. Git expectations
 
-Work in the provided Git repository. Commit changes incrementally using clear messages that describe the change. Do not squash your work into one final commit.
+Clone the starter app and work using your personal git repo. Commit changes incrementally using clear messages that describe the change. Do not squash your work into one final commit.
 
-Your commit history is part of the assessment. It should reflect your actual development process.
+Note: Your commit history is part of the assessment. It should reflect your actual development process.
 
 ## 9. Scope and time
 
 - Complete the assessment within 2 days of receiving it.
-- Aim for approximately 12–16 hours of work.
 - The application is not expected to be production-ready.
 - The Bootstrap UI is provided as a convenience. **UI polish and visual design carry little weight in the evaluation.**
 - Prioritize a sound, secure, maintainable implementation and explain anything you could not complete.
 
-## 10. Final reflection
+## 10. Submission
 
-In your documentation, answer:
+Please submit your assessment by sharing a link to your personal Git repository. The repository must be set to public to allow our team to access and review your code and commit history.
 
-1. What would you improve if you had more time?
-2. What are the biggest risks or limitations in your current solution?
-3. How would you deploy and maintain the platform across Kenya, Rwanda, and Uganda?
-4. What would change if VE expanded into another country or one country required a substantially different workflow?
+Once completed, send the repository link to email@gmail.com within the two-day assessment period.
+
+Please ensure that your repository contains all required source code, documentation, and the complete Git commit history.
+
+Thank you for your time and interest. We wish you all the best with the assessment.
