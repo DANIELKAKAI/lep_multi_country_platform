@@ -129,8 +129,8 @@ Note: Your commit history is part of the assessment. It should reflect your actu
 
 Please submit your assessment by sharing a link to your personal Git repository. The repository must be set to public to allow our team to access and review your code and commit history.
 
-Once completed, send the repository link to email@gmail.com within the two-day assessment period.
+Once completed, send the repository link to the email that will be communicated to you, within the two-day assessment period.
 
 Please ensure that your repository contains all required source code, documentation, and the complete Git commit history.
 
-Thank you for your time and interest. We wish you all the best with the assessment.
+Thank you for your time and interest. We wish you all the best with the assessment.git sta
