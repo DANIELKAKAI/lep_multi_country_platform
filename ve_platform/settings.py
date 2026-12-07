@@ -71,7 +71,8 @@ INSTALLED_APPS = [
     # Local
     "core",
     "records",
-    "countries"
+    "countries",
+    "accounts"
 ]
 
 MIDDLEWARE = [
