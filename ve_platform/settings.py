@@ -70,9 +70,10 @@ INSTALLED_APPS = [
     "drf_spectacular",
     # Local
     "core",
-    "records",
     "countries",
-    "accounts"
+    "accounts",
+    "records",
+    "analytics",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -187,14 +188,14 @@ REST_FRAMEWORK = {
         # Lets the signed-in browser UI and the browsable API reuse the session.
         "rest_framework.authentication.SessionAuthentication",
     ],
+    "DEFAULT_PERMISSION_CLASSES": ["core.api.permissions.HasPlatformRole"],
+    "DEFAULT_PAGINATION_CLASS": "core.api.pagination.StandardPagination",
     "PAGE_SIZE": 25,
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
         "rest_framework.filters.OrderingFilter",
         "rest_framework.filters.SearchFilter",
     ],
-    "DEFAULT_PERMISSION_CLASSES": ["core.api.permissions.HasPlatformRole"],
-    "DEFAULT_PAGINATION_CLASS": "core.api.pagination.StandardPagination",
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
         "core.api.throttling.BurstUserRateThrottle",
