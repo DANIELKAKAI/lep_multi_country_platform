@@ -1,16 +1,3 @@
-"""Rate limiting policies.
-
-Layered approach (see API.md "Rate limiting"):
-
-* ``anon``            - unauthenticated callers, keyed by client IP.
-* ``user_burst``      - short window per authenticated user (stops scripted floods).
-* ``user_sustained``  - daily ceiling per user (stops slow bulk scraping).
-* ``auth``            - login / token endpoints, keyed by IP (credential stuffing).
-* ``record_write``    - record creation / transitions per user.
-
-Counters live in the default cache, which must be Redis in any multi-process
-deployment so all workers share the same counters.
-"""
 from rest_framework import exceptions
 from rest_framework.throttling import AnonRateThrottle, ScopedRateThrottle, SimpleRateThrottle, UserRateThrottle
 
