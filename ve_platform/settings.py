@@ -69,7 +69,9 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Local
-    "core"
+    "core",
+    "records",
+    "countries"
 ]
 
 MIDDLEWARE = [
