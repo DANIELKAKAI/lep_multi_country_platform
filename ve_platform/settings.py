@@ -69,8 +69,13 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     # Local
-    "core"
+    "core",
+    "records",
+    "countries",
+    "accounts"
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

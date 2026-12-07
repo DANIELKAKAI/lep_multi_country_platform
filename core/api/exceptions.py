@@ -1,12 +1,3 @@
-"""Consistent, non-leaky error responses for the whole API.
-
-Every error is returned as::
-
-    {"error": {"status": 404, "code": "not_found", "message": "...", "details": {...}}}
-
-Unexpected exceptions are logged server-side with a reference id and the
-client only receives that id - never a traceback, SQL, or model internals.
-"""
 import logging
 import uuid
 
@@ -83,4 +74,8 @@ def api_exception_handler(exc, context):
     return response
 
 
-
+class Conflict(exceptions.APIException):
+    status_code = status.HTTP_409_CONFLICT
+    default_detail = "The request conflicts with the current state of the resource."
+    default_code = "conflict"
+  
