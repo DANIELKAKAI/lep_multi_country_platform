@@ -28,4 +28,33 @@ class RecordWriteThrottle(ScopedRateThrottle):
         return super().allow_request(request, view)
 
 
+class ThrottleBeforePermissionsMixin:
+    """Run throttles *before* permission checks.
 
+    DRF authenticates and checks permissions before throttling, so requests
+    with missing or forged credentials are rejected with 401 without ever
+    touching the anonymous throttle - an attacker spraying stolen/forged
+    tokens would never be rate limited. This mixin:
+
+    * counts failed authentication attempts against the client IP, and
+    * checks throttles before permissions (flag prevents double counting).
+    """
+
+    def perform_authentication(self, request):
+        try:
+            super().perform_authentication(request)
+        except exceptions.AuthenticationFailed:
+            throttle = AnonRateThrottle()
+            if not throttle.allow_request(request, self):
+                raise exceptions.Throttled(throttle.wait()) from None
+            raise
+
+    def check_permissions(self, request):
+        self.check_throttles(request)
+        request._lep_throttled_checked = True
+        super().check_permissions(request)
+
+    def check_throttles(self, request):
+        if getattr(request, "_lep_throttled_checked", False):
+            return
+        super().check_throttles(request)

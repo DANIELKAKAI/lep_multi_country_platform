@@ -5,7 +5,6 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from core.api.throttling import ThrottleBeforePermissionsMixin
-from analytics.services import country_dashboard
 from core.tenancy import TenantScopedViewSetMixin
 from records.workflows import get_workflow
 
@@ -83,10 +82,3 @@ class CountryViewSet(ThrottleBeforePermissionsMixin, TenantScopedViewSetMixin, v
 
     def get_serializer_class(self):
         return CountryDetailSerializer if self.action == "retrieve" else CountrySerializer
-
-    @extend_schema(responses=inline_serializer("CountryDashboard", {"total_beneficiaries": serializers.IntegerField(),
-                                                                     "by_status": serializers.DictField()}))
-    @action(detail=True, methods=["get"])
-    def dashboard(self, request, pk=None):
-        """Operational statistics for one country (subject to country scope)."""
-        return Response(country_dashboard(self.get_object()))
