@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lep
+      POSTGRES_USER: lep
+      POSTGRES_PASSWORD: lep
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lep -d lep"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+
+  migrate:
+    build: .
+    command: python manage.py migrate --noinput
+    env_file: [.env.docker]
+    depends_on:
+      db: {condition: service_healthy}
+
+  web:
+    build: .
+    env_file: [.env.docker]
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_started}
+
+volumes:
+  pgdata:
