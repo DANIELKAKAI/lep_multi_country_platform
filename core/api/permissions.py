@@ -1,9 +1,3 @@
-"""Role-based permission classes.
-
-Object-level *country* isolation is handled by queryset scoping
-(core.tenancy). These classes answer the orthogonal question "may this
-role perform this kind of action at all?".
-"""
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 

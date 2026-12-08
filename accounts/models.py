@@ -1,13 +1,3 @@
-"""Users, roles and country assignment.
-
-Design: one role and (for country roles) exactly one country per user,
-enforced by a database CHECK constraint so an invalid combination - e.g. a
-Country Officer with no country, or an LEP Administrator pinned to one
-country - cannot exist no matter which code path writes the row.
-
-See TECHNICAL_DECISIONS.md for why this was chosen over a many-to-many
-membership table, and how to migrate to one if multi-country staff appear.
-"""
 from django.contrib.auth.models import AbstractUser, UserManager
 from django.core.exceptions import ValidationError
 from django.db import models

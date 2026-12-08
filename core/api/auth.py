@@ -1,4 +1,3 @@
-"""JWT endpoints with brute-force protection."""
 from drf_spectacular.utils import extend_schema
 from rest_framework.permissions import AllowAny
 from rest_framework_simplejwt.views import TokenBlacklistView, TokenObtainPairView, TokenRefreshView
