@@ -84,5 +84,4 @@ class CountryViewSet(ThrottleBeforePermissionsMixin, TenantScopedViewSetMixin, v
                                                                      "by_status": serializers.DictField()}))
     @action(detail=True, methods=["get"])
     def dashboard(self, request, pk=None):
-        """Operational statistics for one country (subject to country scope)."""
         return Response(country_dashboard(self.get_object()))

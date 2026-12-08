@@ -121,7 +121,6 @@ class FederatedStatsProvider:
             if not self.REQUIRED_KEYS <= set(remote) or not remote.get("available", True):
                 raise ValueError("unexpected or unavailable payload")
         except (requests.RequestException, ValueError, KeyError, StopIteration, TypeError) as exc:
-            # Log the detail server-side; expose only a generic reason.
             logger.warning("Federated stats failed country=%s url=%s error=%r", country.code, url, exc)
             return self._unavailable(stats, "Country node unreachable or returned an invalid response.")
 

@@ -17,12 +17,6 @@ from . import services
                                                           "countries": serializers.ListField()}),
 )
 class ConsolidatedDashboardView(ThrottleBeforePermissionsMixin, APIView):
-    """Consolidated statistics across all active countries. LEP Administrators only.
-
-    This is also the endpoint a federated country node exposes to the
-    central platform (called with a node-local service account).
-    """
-
     permission_classes = [HasPlatformRole, IsLEPAdmin]
 
     def get(self, request):

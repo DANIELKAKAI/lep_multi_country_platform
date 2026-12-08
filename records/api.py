@@ -48,7 +48,7 @@ class OperationalRecordViewSet(
     permission_classes = [HasPlatformRole, RecordAccess]
     throttle_scope = "record_write"
     filterset_class = RecordFilter
-    search_fields = ["^beneficiary_reference"]  # prefix match, case-insensitive
+    search_fields = ["^beneficiary_reference"]
     ordering_fields = ["registration_date", "created_at", "beneficiary_reference", "status"]
     ordering = ["-registration_date", "-created_at"]
 
