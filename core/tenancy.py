@@ -14,11 +14,9 @@ def scope_to_user(queryset: QuerySet, user, *, country_field: str = "country") -
 
 
 class TenantScopedViewSetMixin:
-    """DRF mixin: subclasses define ``base_queryset()`` and ``tenant_field``."""
-
     tenant_field = "country"
 
-    def base_queryset(self) -> QuerySet:  # pragma: no cover - abstract
+    def base_queryset(self) -> QuerySet:
         raise NotImplementedError
 
     def get_queryset(self):

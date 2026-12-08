@@ -22,8 +22,6 @@ class _Ref(serializers.Serializer):
 
 
 class OperationalRecordSerializer(serializers.ModelSerializer):
-    """Read representation."""
-
     country = serializers.SerializerMethodField()
     district = _Ref(read_only=True)
     program = _Ref(read_only=True)
